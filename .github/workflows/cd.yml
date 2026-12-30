@@ -1,1 +1,16 @@
 
+name: CD Pipeline
+
+on:
+  workflow_run:
+    workflows: ["My First CI Pipeline"]
+    types:
+      - completed
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deployment Message
+        run: echo "CD Pipeline Started Successfully"
+
